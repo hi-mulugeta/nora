@@ -1,0 +1,30 @@
+{
+  "name": "nora",
+  "version": "0.1.0",
+  "description": "Amharic-localized terminal string styling (chalk in Amharic)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chalk",
+    "amharic",
+    "terminal",
+    "colors",
+    "ansi"
+  ],
+  "license": "MIT"
+}
