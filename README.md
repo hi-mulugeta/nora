@@ -1,17 +1,15 @@
-Here's the complete `README.md` in one block — copy everything and paste it over your existing file:
-
 ````markdown
 # ኖራ (nora)
 
 Amharic-localized terminal string styling. Chalk, but in Amharic.
 
-[![npm version](https://img.shields.io/npm/v/nora.svg)](https://www.npmjs.com/package/nora)
-[![license](https://img.shields.io/npm/l/nora.svg)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/@mmehari/nora.svg)](https://www.npmjs.com/package/@mmehari/nora)
+[![license](https://img.shields.io/npm/l/@mmehari/nora.svg)](LICENSE)
 
 ## አጠቃቀም (Usage)
 
 ```js
-import nora, { ቀይ, ደማቅ } from "nora";
+import nora, { ቀይ, ደማቅ } from "@mmehari/nora";
 
 console.log(ቀይ("ሰላም ዓለም"));
 console.log(ደማቅ("ጽሑፍ"));
@@ -67,7 +65,7 @@ nora.red.bold.underline("chained");
 ## Direct imports
 
 ```js
-import { ቀይ, አረንጓዴ, ቢጫ, ደማቅ } from "nora";
+import { ቀይ, አረንጓዴ, ቢጫ, ደማቅ } from "@mmehari/nora";
 
 console.log(ቀይ("ቀይ ጽሑፍ"));
 console.log(ደማቅ("ደማቅ ጽሑፍ"));
@@ -77,10 +75,50 @@ console.log(ደማቅ("ደማቅ ጽሑፍ"));
 
 MIT
 
+````
+
+## 4. Commit and push the rename
+
+```bash
+git add package.json README.md
+git commit -m "scope package as @mmehari/nora"
+git push
+````
+
+## 5. Dry run, then publish
+
+```bash
+npm pack --dry-run
+npm publish --access public
 ```
 
-Two notes:
+`--access public` is required for scoped packages. You may be prompted for a 2FA code.
 
-- The badge URLs point to `nora` on npm — they'll show "not found" until you actually publish. That's fine; they'll resolve after `npm publish`.
-- If you end up publishing under a scoped name like `@yourname/nora`, update the two badge URLs and the `import ... from "nora"` examples to match.
+## 6. Verify
+
+```bash
+npm view @mmehari/nora
 ```
+
+Then install-test in a scratch folder:
+
+```bash
+cd ..
+mkdir nora-test && cd nora-test
+npm init -y
+npm install @mmehari/nora
+```
+
+`test.js`:
+
+```js
+import nora, { ቀይ } from "@mmehari/nora";
+console.log(ቀይ("ሰላም ከnpm"));
+console.log(nora.ቀይ.ደማቅ("it works"));
+```
+
+```bash
+node test.js
+```
+
+---

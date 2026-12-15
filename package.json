@@ -1,5 +1,5 @@
 {
-  "name": "nora",
+  "name": "@mmehari/nora",
   "version": "0.1.0",
   "description": "Amharic-localized terminal string styling (chalk in Amharic)",
   "type": "module",
